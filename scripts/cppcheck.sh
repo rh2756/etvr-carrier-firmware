@@ -4,6 +4,7 @@ arguments=(
 	"--project=build/compile_commands.json"
 	"--platform=arm-cortex-m0-plus.xml"
 	"--template=gcc"
+	"--std=c23"
 	"--enable=all"
 	"--error-exitcode=1"
 	"--inline-suppr"
