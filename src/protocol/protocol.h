@@ -31,7 +31,7 @@ extern "C"
 	bool serial_write(const void *buffer, uint32_t buffer_length);
 
 	/**
-	 * @brief Writes data to the CDC serial port.
+	 * @brief Sends a command over the CDC serial port.
 	 * @param command Command to send.
 	 * @param payload Optional payload data.
 	 * @param payload_length Length of the payload. If there is no payload, set the length to 0.
