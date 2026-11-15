@@ -46,7 +46,7 @@ bool serial_write(const void *buffer, uint32_t buffer_length)
 
 bool send_command(const protocol_command_t command, const void *payload, const uint16_t payload_length)
 {
-	/* Check payload isnt null with a payload length speicifed. */
+	/* Check payload isnt NULL with a payload length specified. */
 	if (payload_length > 0 && payload == NULL)
 	{
 		return false;
