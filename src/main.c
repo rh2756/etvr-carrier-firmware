@@ -36,8 +36,17 @@ int main(void)
 	tusb_rhport_init_t dev_init = {.role = TUSB_ROLE_DEVICE, .speed = TUSB_SPEED_FULL};
 	tusb_init(BOARD_TUD_RHPORT, &dev_init);
 
+	uint32_t TEST_last_execute_tick = tusb_time_millis_api();
+
 	while (1)
 	{
 		tud_task(); // tinyusb device task
+
+		if ((tusb_time_millis_api() - TEST_last_execute_tick) > 2000)
+		{
+			command_handler_return_ping();
+
+			TEST_last_execute_tick = tusb_time_millis_api();
+		}
 	}
 }
